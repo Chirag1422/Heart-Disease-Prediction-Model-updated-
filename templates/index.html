@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heart Health ML Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top"><div class="brand"><span class="pulse">♥</span> HeartHealth <small>ML DEMO</small></div><span class="tag">KNN / Random Forest project</span></header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">MACHINE LEARNING PROJECT</p><h1>Heart health<br><em>prediction demo</em></h1>
+    <p class="intro">Enter the sample attributes below to see how the trained Random Forest model classifies the record.</p></div>
+    <div class="hero-card"><span class="heart">♥</span><p>MODEL EVALUATION</p><strong>{{ "%.1f"|format(accuracy) }}%</strong><small>Hold-out test accuracy</small></div>
+  </section>
+  {% if result %}
+  <section class="result">
+    <div><p class="eyebrow">MODEL OUTPUT</p><h2>{{ result }}</h2><p>Estimated positive-class probability: <b>{{ "%.1f"|format(probability) }}%</b></p></div>
+    <div class="meter"><div style="width: {{ probability }}%"></div></div>
+  </section>
+  {% endif %}
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="post">
+    <div class="section-title"><div><p class="eyebrow">PATIENT ATTRIBUTES</p><h2>Enter dataset values</h2></div><span class="step">13 INPUT FEATURES</span></div>
+    <div class="grid">
+      {% for col, r in ranges.items() %}
+      <label><span>{{ col }}</span><input type="number" name="{{ col }}" min="{{ r.min }}" max="{{ r.max }}" step="any" value="{{ r.default }}" required></label>
+      {% endfor %}
+      {% for col, vals in options.items() %}
+      <label><span>{{ col }}</span><select name="{{ col }}" required>{% for val in vals %}<option value="{{ val }}">{{ val }}</option>{% endfor %}</select></label>
+      {% endfor %}
+    </div>
+    <button type="submit">Run prediction <span>→</span></button>
+  </form>
+  <aside class="notice"><b>Important:</b> This is an educational machine-learning demonstration, not a medical device. Its output is not a diagnosis or a substitute for advice from a qualified healthcare professional. The dataset may contain limitations and the displayed test accuracy does not guarantee real-world performance.</aside>
+</main>
+<footer>Built with Python · Flask · scikit-learn</footer>
+</body></html>
